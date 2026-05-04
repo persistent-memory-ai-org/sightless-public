@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reveal Your Roll | Sightless</title>
+    <meta name="description" content="Open Sightless to unlock the digital photo roll connected to your QR reveal card.">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Sightless</a>
+      <nav aria-label="Legal and support">
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </header>
+
+    <main class="page reveal">
+      <section class="hero">
+        <p class="eyebrow">QR reveal</p>
+        <h1>Your Sightless roll is ready to reveal</h1>
+        <p>
+          Open the Sightless app and scan this QR card to unlock the matching digital photos on
+          your phone.
+        </p>
+        <div class="code-box" aria-live="polite">
+          <span>Reveal code</span>
+          <strong id="reveal-code">Reading code...</strong>
+        </div>
+        <p class="small">
+          If the app is not installed yet, install Sightless from the App Store, then scan this card
+          from inside the app. Keep this card private.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Sightless</span>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+    </footer>
+
+    <script>
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      const code = parts[0] === "reveal" && parts[1] ? decodeURIComponent(parts[1]) : "";
+      document.getElementById("reveal-code").textContent = code || "Open the Sightless app";
+    </script>
+  </body>
+</html>
